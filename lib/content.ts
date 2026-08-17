@@ -4,7 +4,7 @@ export const site = {
   name: "Guard Your Health",
   tagline: "Fitness Community",
   // No public phone number for now — email + WhatsApp are the contact channels.
-  whatsappHref: "#", // TODO: WhatsApp community invite link
+  whatsappHref: "https://chat.whatsapp.com/FhCwiIRefF49zCA58afxV7?s=cl&p=i&ilr=0",
   email: "guardyourhealthltd@gmail.com",
 };
 

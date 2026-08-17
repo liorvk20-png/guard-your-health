@@ -9,9 +9,10 @@ import { lead, photos, onboarding } from "@/lib/content";
 
 export default function LeadCapture() {
   const [contact, setContact] = useState<LeadContact | null>(null);
+  const [itemId, setItemId] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const details: LeadContact = {
@@ -20,16 +21,23 @@ export default function LeadCapture() {
       email: String(data.get("email") ?? ""),
       consentMarketing: data.get("marketing") === "on",
     };
-    // Send the contact details straight away so the lead is never lost, even if
-    // the visitor closes the questionnaire without finishing it.
-    void fetch("/api/lead", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(details),
-    }).catch(() => {});
 
+    // Create the Monday item straight away so the lead is never lost, even if
+    // the visitor closes the questionnaire before finishing it.
     setContact(details);
     setSubmitted(true);
+
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(details),
+      });
+      const json = await res.json();
+      if (json.itemId) setItemId(json.itemId);
+    } catch {
+      // OnboardingModal falls back to creating a fresh item if itemId never arrives.
+    }
   };
 
   return (
@@ -145,7 +153,11 @@ export default function LeadCapture() {
       </div>
 
       {contact && (
-        <OnboardingModal contact={contact} onClose={() => setContact(null)} />
+        <OnboardingModal
+          contact={contact}
+          itemId={itemId}
+          onClose={() => setContact(null)}
+        />
       )}
     </section>
   );

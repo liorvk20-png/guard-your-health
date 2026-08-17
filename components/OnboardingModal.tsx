@@ -15,9 +15,11 @@ export type LeadAnswers = Record<string, string>;
 // onboarding questions one at a time, then submits everything as a single lead.
 export default function OnboardingModal({
   contact,
+  itemId,
   onClose,
 }: {
   contact: LeadContact;
+  itemId: string | null;
   onClose: () => void;
 }) {
   const [step, setStep] = useState(0);
@@ -50,10 +52,17 @@ export default function OnboardingModal({
   const submit = async (finalAnswers: LeadAnswers) => {
     setStatus("sending");
     try {
+      // Normally the item already exists (created the instant the contact
+      // form was submitted) and we just fill in the answers. If itemId
+      // hasn't arrived yet — the visitor answered very fast, or the first
+      // request failed — fall back to a single combined create so nothing
+      // is lost.
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...contact, answers: finalAnswers }),
+        body: JSON.stringify(
+          itemId ? { itemId, answers: finalAnswers } : { ...contact, answers: finalAnswers }
+        ),
       });
       setStatus(res.ok ? "done" : "error");
     } catch {
