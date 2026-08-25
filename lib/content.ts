@@ -27,6 +27,13 @@ export const photos = {
   trackingFlatlay: { src: "/images/tracking-flatlay.jpg", alt: "Notebook, measuring tape, apples and a training shoe on a wooden table" },
 } as const;
 
+// Background photos for the guide cards on /library, one per category.
+export const libraryCategoryBg: Record<LibraryCategory, { src: string; alt: string }> = {
+  Fitness: { src: "/images/library/fitness-bg.jpg", alt: "Dumbbells and weight plates on a dark gym floor" },
+  Nutrition: { src: "/images/library/nutrition-bg.jpg", alt: "Fresh fruit, vegetables and nuts around a \"Health Tips\" chalkboard sign" },
+  "Habits & Tools": { src: "/images/library/habits-bg.jpg", alt: "Wooden signs reading Build Good Habits" },
+};
+
 // Branded before/after transformation cards (public/images/transformations/*.jpg),
 // each shared with the client's permission. 4:5 portrait.
 export const transformations = Array.from({ length: 18 }, (_, i) => ({
