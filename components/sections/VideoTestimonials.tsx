@@ -22,11 +22,11 @@ export default function VideoTestimonials() {
         </Reveal>
 
         <Reveal>
-          <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-3">
+          <div className="scrollbar-themed -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-auto sm:grid sm:max-w-3xl sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0">
             {testimonialVideos.map((video) => (
               <div
                 key={video.id}
-                className="card-elevated relative aspect-[9/16] overflow-hidden rounded-xl border border-line bg-panel"
+                className="card-elevated relative aspect-[9/16] w-[46%] shrink-0 snap-center overflow-hidden rounded-xl border border-line bg-panel sm:w-auto sm:shrink"
               >
                 {playing === video.id ? (
                   <iframe
@@ -48,7 +48,7 @@ export default function VideoTestimonials() {
                       src={`https://i.ytimg.com/vi/${video.id}/oar2.jpg`}
                       alt=""
                       fill
-                      sizes="(min-width: 640px) 33vw, 100vw"
+                      sizes="(min-width: 640px) 33vw, 46vw"
                       className="object-cover"
                       unoptimized
                     />
@@ -63,6 +63,9 @@ export default function VideoTestimonials() {
               </div>
             ))}
           </div>
+          <p className="mt-2 text-center text-xs text-muted sm:hidden">
+            Swipe to see more →
+          </p>
         </Reveal>
       </div>
     </section>

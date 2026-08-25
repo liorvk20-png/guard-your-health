@@ -61,12 +61,12 @@ export default function ResultsCarousel() {
             {/* Scrollable track */}
             <div
               ref={trackRef}
-              className="scrollbar-themed flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4"
+              className="scrollbar-themed flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4"
             >
               {transformations.slice(0, PREVIEW_COUNT).map((item) => (
                 <div
                   key={item.src}
-                  className="w-[78%] shrink-0 snap-center sm:w-[46%] lg:w-[31%]"
+                  className="w-[58%] shrink-0 snap-center sm:w-[46%] lg:w-[31%]"
                 >
                   <div className="card-elevated relative aspect-[4/5] overflow-hidden rounded-xl border border-line">
                     <Image
