@@ -21,7 +21,7 @@ export default function LibraryPreview() {
         <Reveal>
           <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
             {preview.map((item) => (
-              <Link key={item.title} href="/library" className="group">
+              <Link key={item.slug} href={`/library/${item.slug}`} className="group">
                 <CategoryGraphic category={item.category} ratio="aspect-video" />
                 <p className="mt-3 text-sm font-medium text-ink transition-colors group-hover:text-accent">
                   {item.title}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import CategoryGraphic from "@/components/CategoryGraphic";
 import { libraryItems, type LibraryCategory } from "@/lib/content";
 
@@ -44,13 +45,13 @@ export default function LibraryGrid() {
       {/* Grid */}
       <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
         {shown.map((item) => (
-          <article key={item.title} className="group cursor-pointer">
+          <Link key={item.slug} href={`/library/${item.slug}`} className="group">
             <CategoryGraphic category={item.category} ratio="aspect-video" />
             <p className="mt-3 text-sm font-medium text-ink transition-colors group-hover:text-accent">
               {item.title}
             </p>
             <p className="mt-1 text-xs text-muted">{item.category}</p>
-          </article>
+          </Link>
         ))}
       </div>
 

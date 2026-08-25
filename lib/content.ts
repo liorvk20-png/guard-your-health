@@ -269,21 +269,113 @@ export const processSteps = [
 
 export type LibraryCategory = "Fitness" | "Nutrition" | "Habits & Tools";
 
-// Guide catalogue. The content itself is still being produced — each entry gets
-// a category graphic for now, and a real thumbnail/player once it's ready.
-export const libraryItems: { title: string; category: LibraryCategory }[] = [
-  { title: "The 15-Minute No-Gym Workout", category: "Fitness" },
-  { title: "Fixing the Sitting Body", category: "Fitness" },
-  { title: "Getting Your Strength Back After 40", category: "Fitness" },
-  { title: "Staying Active During Bein Hazmanim & Travel", category: "Fitness" },
-  { title: "Getting Shabbos & Yom Tov Right", category: "Nutrition" },
-  { title: "Nutrition Myths, Debunked", category: "Nutrition" },
-  { title: "5 Easy High-Protein Recipes", category: "Nutrition" },
-  { title: "How to Beat Sudden Hunger Attacks", category: "Nutrition" },
-  { title: "The 5-Minute Morning Reset", category: "Habits & Tools" },
-  { title: "Why You're Tired No Matter How Much You Sleep", category: "Habits & Tools" },
-  { title: "Tracking Progress Without a Smartphone", category: "Habits & Tools" },
-  { title: "Building a Routine That Survives a Full House", category: "Habits & Tools" },
+// Guide catalogue. Each guide is a real PDF (public/guides/<slug>.pdf), with
+// its own detail page at /library/<slug>. blurb + readTime are taken straight
+// off the PDF's own cover page, so the site copy matches the document.
+export const libraryItems: {
+  slug: string;
+  title: string;
+  category: LibraryCategory;
+  blurb: string;
+  readTime: string;
+  pdfHref: string;
+}[] = [
+  {
+    slug: "the-15-minute-no-gym-workout",
+    title: "The 15-Minute No-Gym Workout",
+    category: "Fitness",
+    blurb: "Real strength training in your dining room. No equipment, no membership, no excuses about time.",
+    readTime: "6 min read",
+    pdfHref: "/guides/the-15-minute-no-gym-workout.pdf",
+  },
+  {
+    slug: "fixing-the-sitting-body",
+    title: "Fixing the Sitting Body",
+    category: "Fitness",
+    blurb: "What years of learning and desk work do to your back, hips, and neck — and the 6 minutes a day that undo it.",
+    readTime: "7 min read",
+    pdfHref: "/guides/fixing-the-sitting-body.pdf",
+  },
+  {
+    slug: "getting-your-strength-back-after-40",
+    title: "Getting Your Strength Back After 40",
+    category: "Fitness",
+    blurb: "What changes after 40, what doesn't, and how to train so you're stronger at 50 than you were at 40.",
+    readTime: "8 min read",
+    pdfHref: "/guides/getting-your-strength-back-after-40.pdf",
+  },
+  {
+    slug: "staying-active-during-bein-hazmanim-and-travel",
+    title: "Staying Active During Bein Hazmanim & Travel",
+    category: "Fitness",
+    blurb: "How to come back from three weeks away without having lost three months of progress.",
+    readTime: "6 min read",
+    pdfHref: "/guides/staying-active-during-bein-hazmanim-and-travel.pdf",
+  },
+  {
+    slug: "getting-shabbos-and-yom-tov-right",
+    title: "Getting Shabbos & Yom Tov Right",
+    category: "Nutrition",
+    blurb: "Three seudos, a kiddush, and cholent — without undoing the whole week. Nothing here changes what's on your table.",
+    readTime: "9 min read",
+    pdfHref: "/guides/getting-shabbos-and-yom-tov-right.pdf",
+  },
+  {
+    slug: "nutrition-myths-debunked",
+    title: "Nutrition Myths, Debunked",
+    category: "Nutrition",
+    blurb: "Ten things you've been told that aren't true — and what's actually true instead.",
+    readTime: "8 min read",
+    pdfHref: "/guides/nutrition-myths-debunked.pdf",
+  },
+  {
+    slug: "5-easy-high-protein-recipes",
+    title: "5 Easy High-Protein Recipes",
+    category: "Nutrition",
+    blurb: "Five recipes a man can make himself. Under 20 minutes, kosher, and each one delivers real protein.",
+    readTime: "7 min read",
+    pdfHref: "/guides/5-easy-high-protein-recipes.pdf",
+  },
+  {
+    slug: "how-to-beat-sudden-hunger-attacks",
+    title: "How to Beat Sudden Hunger Attacks",
+    category: "Nutrition",
+    blurb: "Why hunger hits at 4pm and again at 11pm — and the six causes behind almost every one of them.",
+    readTime: "6 min read",
+    pdfHref: "/guides/how-to-beat-sudden-hunger-attacks.pdf",
+  },
+  {
+    slug: "the-5-minute-morning-reset",
+    title: "The 5-Minute Morning Reset",
+    category: "Habits & Tools",
+    blurb: "Five minutes between getting up and leaving for Shacharis that change how the entire day runs.",
+    readTime: "5 min read",
+    pdfHref: "/guides/the-5-minute-morning-reset.pdf",
+  },
+  {
+    slug: "why-youre-tired-no-matter-how-much-you-sleep",
+    title: "Why You're Tired No Matter How Much You Sleep",
+    category: "Habits & Tools",
+    blurb: "Eight causes of persistent fatigue. Most of them are fixable — and one of them needs a doctor.",
+    readTime: "8 min read",
+    pdfHref: "/guides/why-youre-tired-no-matter-how-much-you-sleep.pdf",
+  },
+  {
+    slug: "tracking-progress-without-a-smartphone",
+    title: "Tracking Progress Without a Smartphone",
+    category: "Habits & Tools",
+    blurb: "No apps, no fitness trackers, no photographs. A paper system that works better than most of them anyway.",
+    readTime: "6 min read",
+    pdfHref: "/guides/tracking-progress-without-a-smartphone.pdf",
+  },
+  {
+    slug: "building-a-routine-that-survives-a-full-house",
+    title: "Building a Routine That Survives a Full House",
+    category: "Habits & Tools",
+    blurb: "A system built for interruption — because your week will not go according to plan, and the plan has to survive that.",
+    readTime: "7 min read",
+    pdfHref: "/guides/building-a-routine-that-survives-a-full-house.pdf",
+  },
 ];
 
 export const faqs = [

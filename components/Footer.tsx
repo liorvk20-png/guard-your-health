@@ -33,8 +33,8 @@ export default function Footer() {
           </p>
           <ul className="mt-4 space-y-2">
             {libraryItems.slice(0, 4).map((item) => (
-              <li key={item.title}>
-                <Link href="/library" className="text-sm text-muted transition-colors hover:text-accent">
+              <li key={item.slug}>
+                <Link href={`/library/${item.slug}`} className="text-sm text-muted transition-colors hover:text-accent">
                   {item.title}
                 </Link>
               </li>
