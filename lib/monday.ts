@@ -18,8 +18,11 @@ export const COLUMN = {
   callTime: "text_mm69cs3x", // שעה שנוח לחזור אלייך
   trainingNow: "text_mm69gf3b", // האם מתאמן היום
   goal: "text_mm6929sn", // מה המטרה שלך
+  reason: "text_mm6jcyab", // למה פנית אלינו
   commitment: "text_mm69g4f5", // כמה אתה מחייב מ1-5
-  summary: "text_mm68194f", // סיכום לקוח / למה לא נסגר / סיבה לפולואפ
+  // NOTE: summary ("סיכום לקוח / למה לא נסגר / סיבה לפולואפ") is Lior's own
+  // manual note column, filled in by him after a call — the code must never
+  // write to it automatically.
 } as const;
 
 // "אתר" (Website) isn't one of the board's existing ערוץ הגעה labels
@@ -70,9 +73,6 @@ export async function createLeadItem(lead: NewLeadInput): Promise<string> {
     // string is rejected by the API (confirmed against the real board).
     [COLUMN.phone]: { phone: lead.phone, countryShortName: "US" },
     [COLUMN.email]: { email: lead.email, text: lead.email },
-    [COLUMN.summary]: lead.consentMarketing
-      ? "Marketing opt-in: Yes"
-      : "Marketing opt-in: No",
   };
 
   const data = await mondayRequest<{ create_item: { id: string } }>(
@@ -93,7 +93,19 @@ export async function createLeadItem(lead: NewLeadInput): Promise<string> {
     }
   );
 
-  return data.create_item.id;
+  const itemId = data.create_item.id;
+
+  // Marketing opt-in has no column of its own — record it as an Update
+  // (comment) on the item instead of a board column, so it never collides
+  // with Lior's manual notes column.
+  await mondayRequest(
+    `mutation LogConsent($itemId: ID!, $body: String!) {
+      create_update(item_id: $itemId, body: $body) { id }
+    }`,
+    { itemId, body: `Marketing opt-in: ${lead.consentMarketing ? "Yes" : "No"}` }
+  );
+
+  return itemId;
 }
 
 export type LeadAnswers = {
@@ -110,6 +122,7 @@ export async function updateLeadAnswers(itemId: string, answers: LeadAnswers): P
   if (answers.callTime) columnValues[COLUMN.callTime] = answers.callTime;
   if (answers.trainingNow) columnValues[COLUMN.trainingNow] = answers.trainingNow;
   if (answers.goal) columnValues[COLUMN.goal] = answers.goal;
+  if (answers.reason) columnValues[COLUMN.reason] = answers.reason;
   if (answers.commitment) columnValues[COLUMN.commitment] = answers.commitment;
 
   await mondayRequest(
@@ -122,16 +135,4 @@ export async function updateLeadAnswers(itemId: string, answers: LeadAnswers): P
     }`,
     { boardId: LEADS_BOARD_ID, itemId, columnValues: JSON.stringify(columnValues) }
   );
-
-  // "Reason for reaching out" doesn't have a dedicated column on the board —
-  // append it to the free-text summary column instead of forcing it
-  // somewhere that doesn't fit.
-  if (answers.reason) {
-    await mondayRequest(
-      `mutation AppendReason($itemId: ID!, $body: String!) {
-        create_update(item_id: $itemId, body: $body) { id }
-      }`,
-      { itemId, body: `Reason for reaching out: ${answers.reason}` }
-    );
-  }
 }

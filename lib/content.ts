@@ -135,7 +135,7 @@ export const onboarding = {
   skipLabel: "Skip for now",
   successTitle: "Thank you — we've got everything we need.",
   successText:
-    "We'll be in touch shortly to find a time that works for you. If you'd rather move faster, message us on WhatsApp any time.",
+    "We'll be in touch shortly to find a time that works for you.",
   consentPrivacy:
     "I agree to the privacy policy and to being contacted about my enquiry.",
   consentMarketing:

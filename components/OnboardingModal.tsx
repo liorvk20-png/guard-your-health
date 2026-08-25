@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { onboardingQuestions, onboarding, site } from "@/lib/content";
+import { onboardingQuestions, onboarding } from "@/lib/content";
 
 export type LeadContact = {
   name: string;
@@ -104,15 +104,9 @@ export default function OnboardingModal({
             </h2>
             <p className="mt-3 leading-relaxed text-muted">{onboarding.successText}</p>
             <div className="mt-6 flex flex-col gap-3">
-              <a
-                href={site.whatsappHref}
-                className="rounded-lg border-2 border-accent bg-accent/10 px-6 py-3 font-semibold text-ink transition-colors hover:bg-accent/20"
-              >
-                Message us on WhatsApp
-              </a>
               <button
                 onClick={onClose}
-                className="rounded-lg px-6 py-2.5 font-semibold text-muted transition-colors hover:text-accent"
+                className="rounded-lg bg-accent px-6 py-3 font-semibold text-cream shadow-md transition-colors hover:bg-accent-soft"
               >
                 Close
               </button>
