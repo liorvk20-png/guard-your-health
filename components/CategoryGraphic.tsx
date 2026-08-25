@@ -26,7 +26,7 @@ export default function CategoryGraphic({
       <span className="float-slow relative text-accent drop-shadow-sm">
         {category === "Fitness" && <DumbbellIcon />}
         {category === "Nutrition" && <WatermelonIcon />}
-        {category === "Habits & Tools" && <RunnerIcon />}
+        {category === "Habits & Tools" && <ChecklistIcon />}
       </span>
     </div>
   );
@@ -75,14 +75,19 @@ function WatermelonIcon() {
   );
 }
 
-function RunnerIcon() {
+function ChecklistIcon() {
   return (
     <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <g stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="39" cy="13" r="5.5" fill="currentColor" fillOpacity="0.25" />
-        <path d="M41 22l-8 9 7 7 2 12" />
-        <path d="M33 31l-11 3-4 10" />
-        <path d="M40 26l10 5 6-3" />
+      <g stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+        {/* clipboard body */}
+        <rect x="13" y="12" width="38" height="45" rx="5" fill="currentColor" fillOpacity="0.16" />
+        {/* clip at top */}
+        <rect x="24" y="6" width="16" height="10" rx="3" fill="currentColor" fillOpacity="0.32" />
+        {/* two checked rows */}
+        <path d="M21 30l4 4 8-8" />
+        <path d="M39 32h6" />
+        <path d="M21 45l4 4 8-8" />
+        <path d="M39 47h6" />
       </g>
     </svg>
   );
