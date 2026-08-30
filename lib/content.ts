@@ -88,7 +88,7 @@ export const stats = [
 ];
 
 // Shown alongside the stats bar, right after the success-rate figure.
-export const statsBadge = "Premium 1:1 Coaching";
+export const statsBadge = "Premium 1:1 Online Coaching";
 
 // Onboarding questionnaire — shown right after the contact details are entered,
 // so we know the person before the call. Answers are sent with the lead.
