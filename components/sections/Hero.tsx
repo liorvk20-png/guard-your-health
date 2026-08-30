@@ -14,9 +14,12 @@ export default function Hero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 md:px-6 md:py-28 lg:grid-cols-[1.05fr_1fr]">
         {/* Copy */}
         <div className="flex flex-col items-start gap-6">
-          <p className="text-sm font-medium uppercase tracking-widest text-accent">
-            {hero.overline}
-          </p>
+          <Link
+            href="/the-90-day-challenge"
+            className="text-sm font-medium uppercase tracking-widest text-accent underline-offset-4 hover:underline"
+          >
+            {hero.overline} →
+          </Link>
 
           <h1 className="text-5xl font-semibold leading-[1.05] text-ink md:text-7xl">
             {hero.title}

@@ -50,6 +50,7 @@ export const testimonialVideos = [
 
 export const nav = [
   { label: "Home", href: "/" },
+  { label: "The 90-Day Challenge", href: "/the-90-day-challenge" },
   {
     label: "The Method",
     href: "/method",
@@ -242,6 +243,76 @@ export const methodPage = {
     },
   ],
   cta: "Book Your Free Analysis Call",
+};
+
+// The 90-Day Challenge — the flagship, standalone entry track. Kept
+// deliberately self-contained (not framed as "step one" of something bigger).
+export const challengePage = {
+  overline: "The 90-Day Challenge",
+  title: "What Actually Happens in 90 Days",
+  intro:
+    "A standalone 90-day track with tight daily support and a plan built around your own hormonal profile — not a theoretical promise, a result you can see and feel.",
+  benefitsHeading: "What you actually get",
+  benefits: [
+    {
+      title: "Stable Habits & Routine",
+      text: "A routine that holds up against a packed schedule — kollel, work, and family included.",
+    },
+    {
+      title: "Real, Measurable Progress",
+      text: "Energy, motivation, and consistency tracked with real data, not a general feeling.",
+    },
+    {
+      title: "Genuinely Personal",
+      text: "Built around your own hormonal profile — not a generic menu or calorie count.",
+    },
+    {
+      title: "Results Built to Last",
+      text: "Real change you can actually maintain — not a temporary fix that reverses itself.",
+    },
+    {
+      title: "Visible Physical Change",
+      text: "Measurable weight loss and real muscle strength — not just a number on a scale.",
+    },
+    {
+      title: "Backed by Your Own Data",
+      text: "Every adjustment is based on your personal testing and tracking, start to finish.",
+    },
+  ],
+  phasesHeading: "The three phases",
+  phases: [
+    {
+      range: "Days 1–30",
+      name: "Building the Foundation",
+      whatHappens: "App access and a plan built around your own hormonal profile.",
+      support: "Daily WhatsApp + video guidance.",
+      checkIn: "Feedback after two weeks, then a call at the one-month mark.",
+      feeling: "“I’m in, and I finally have a system.”",
+    },
+    {
+      range: "Days 31–60",
+      name: "Shifting Gears",
+      whatHappens: "Your plan is updated and upgraded — new intensity, new gear.",
+      support: "Intensive daily WhatsApp guidance.",
+      checkIn: "Bi-weekly feedback, then a video call at the two-month mark.",
+      feeling: "“I feel a real difference, and it’s getting easier.”",
+    },
+    {
+      range: "Days 61–90",
+      name: "Results That Stay",
+      whatHappens: "Increased training level and tightened nutrition to lock in the result.",
+      support: "Daily WhatsApp with in-depth check-ins.",
+      checkIn: "Ongoing, data-driven feedback, and a personal closing call.",
+      feeling: "“This is who I am now — and it stays.”",
+    },
+  ],
+  deliverablesHeading: "What you walk away with",
+  deliverables: [
+    "Your full progress data — energy, motivation, and consistency, tracked weekly from day one.",
+    "An updated training and nutrition plan, based on how your body actually responded.",
+    "A personal closing call with the team to review everything — and talk about what's next, if you want it.",
+  ],
+  cta: "Start Your 90-Day Challenge",
 };
 
 export const processSteps = [
