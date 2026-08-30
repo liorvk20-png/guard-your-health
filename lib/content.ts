@@ -66,10 +66,10 @@ export const nav = [
 
 // Hero
 export const hero = {
-  overline: "Personal fitness, nutrition & mindset coaching",
-  title: "Guard Your Health",
+  overline: "The 90-Day Challenge",
+  title: "Change Your Life in 90 Days",
   intro:
-    "A structured path back to energy, focus, and strength — for the man responsible for his body, his health, and his family and business.",
+    "The structured 90-day path back to energy, focus, and strength — used by 1,000+ men, with a 98% success rate. Built around your schedule, not a generic plan.",
   primaryCta: "Schedule Your Personal Analysis Call",
   secondaryCta: "Join the WhatsApp Community",
   // Short explainers shown under the two CTAs
